@@ -34,6 +34,8 @@ Built natively for the Cosmos / IBC ecosystem.
 
 ## Quick Start
 
+The dashboard uses **simulated prices**. This build has no live price provider. Setting `USE_MOCK_FEEDS=false` stops startup with a configuration error.
+
 ### Docker Compose (Recommended)
 
 ```bash
@@ -95,7 +97,7 @@ Environment variables:
 | `DATABASE_URL` | `postgres://arbengine:arbengine_dev@localhost:5432/arbengine?sslmode=disable` | TimescaleDB connection |
 | `REDIS_URL` | `redis://localhost:6379/0` | Redis connection |
 | `SERVER_PORT` | `8080` | REST API port |
-| `USE_MOCK_FEEDS` | `true` | Use simulated price data |
+| `USE_MOCK_FEEDS` | `true` | Required for simulated prices |
 | `MIN_NET_PROFIT_USD` | `5.0` | Min profit threshold |
 | `CORS_ORIGIN` | `http://localhost:3000` | CORS allowed origin |
 
