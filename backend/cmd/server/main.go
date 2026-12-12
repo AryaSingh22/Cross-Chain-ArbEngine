@@ -31,6 +31,9 @@ func main() {
 
 	// Config
 	cfg := config.Load()
+	if err := cfg.Feeds.Validate(); err != nil {
+		logger.Fatal("invalid price feed configuration", zap.Error(err))
+	}
 	logger.Info("config loaded",
 		zap.String("serverPort", cfg.Server.Port),
 		zap.Bool("mockFeeds", cfg.Feeds.UseMock),
