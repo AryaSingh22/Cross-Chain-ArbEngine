@@ -1,6 +1,7 @@
 package config
 
 import (
+	"errors"
 	"os"
 	"strconv"
 	"time"
@@ -35,6 +36,19 @@ type FeedConfig struct {
 	UseMock      bool          `yaml:"useMock"`
 	PollInterval time.Duration `yaml:"pollInterval"`
 	Chains       []ChainConfig `yaml:"chains"`
+}
+
+// Validate rejects configurations that would leave the engine without prices.
+func (f FeedConfig) Validate() error {
+	if !f.UseMock {
+		return errors.New("live price feeds are unavailable in this build; set USE_MOCK_FEEDS=true for simulated prices")
+	}
+	for _, chain := range f.Chains {
+		if chain.Enabled {
+			return nil
+		}
+	}
+	return errors.New("no price feeds configured; enable at least one chain")
 }
 
 type ChainConfig struct {
